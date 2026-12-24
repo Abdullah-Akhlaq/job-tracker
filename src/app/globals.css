@@ -1,0 +1,73 @@
+@import "tailwindcss";
+
+:root {
+  --page: #e9eeee;
+  --surface: #ffffff;
+  --ink: #16282b;
+  --muted: #566a6d;
+  --line: #cbd6d6;
+  --action: #0f5c5c;
+  --on-action: #ffffff;
+  --alert: #a33a17;
+  --alert-soft: #fbe7de;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --page: #101a1c;
+    --surface: #1a2729;
+    --ink: #e6eeee;
+    --muted: #9db0b2;
+    --line: #324447;
+    --action: #7fd0c8;
+    --on-action: #0d2224;
+    --alert: #ffb598;
+    --alert-soft: #43261b;
+  }
+}
+
+@theme inline {
+  --color-page: var(--page);
+  --color-surface: var(--surface);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-action: var(--action);
+  --color-on-action: var(--on-action);
+  --color-alert: var(--alert);
+  --color-alert-soft: var(--alert-soft);
+  --font-sans: var(--font-app);
+}
+
+@layer base {
+  html {
+    color-scheme: light dark;
+  }
+  body {
+    background: var(--page);
+    color: var(--ink);
+  }
+  button:not(:disabled) {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 2px solid var(--action);
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  .btn {
+    @apply rounded-md border border-line bg-surface px-3 py-2 text-sm font-medium disabled:opacity-50;
+  }
+  .btn-main {
+    @apply rounded-md bg-action px-3 py-2 text-sm font-medium text-on-action disabled:opacity-50;
+  }
+  .field {
+    @apply mt-1 block w-full rounded-md border border-line bg-surface px-3 py-2 text-base font-normal sm:text-sm;
+  }
+}
+
+dialog::backdrop {
+  background: rgb(10 25 27 / 0.45);
+}
